@@ -18,7 +18,7 @@ namespace DBUnoescII.Models
         public int FlowerID { get; set; }
 
         [ForeignKey(nameof(FlowerID))]
-        public Flower? Course { get; set; }
+        public Flower? Flower { get; set; }
     }
 }
     

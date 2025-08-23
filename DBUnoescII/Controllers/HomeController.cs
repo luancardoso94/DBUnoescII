@@ -1,21 +1,33 @@
-using System.Diagnostics;
+using DBUnoescII.Data;
 using DBUnoescII.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace DBUnoescII.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly FlowerContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(
+            ILogger<HomeController> logger, FlowerContext context
+            )
         {
             _logger = logger;
+            _context = context; 
         }
 
         public IActionResult Index()
         {
-            return View();
+            var dados = _context.Client!
+                .Include(c => c.FlowerClients!)
+                .ThenInclude(e => e.Flower)
+                .AsNoTracking()
+                .ToList();
+
+            return View(dados);
         }
 
         public IActionResult Privacy()
